@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Hospital Finder & Emergency Support System — Find nearby hospitals, access emergency services, and learn first aid with our comprehensive healthcare platform.">
+    <title>Smart Hospital Finder & Emergency Support System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Leaflet Maps (free, no API key needed) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===== Preloader ===== -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="pulse-ring"></div>
+            <i class="fas fa-heartbeat preloader-icon"></i>
+        </div>
+    </div>
+
+    <!-- ===== Navigation Bar ===== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#home" class="nav-logo" id="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="logo-text">Smart<span class="accent">Hospital</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#finder" class="nav-link" data-section="finder"><i class="fas fa-search-location"></i> Hospital Finder</a></li>
+                <li><a href="#emergency" class="nav-link" data-section="emergency"><i class="fas fa-ambulance"></i> Emergency</a></li>
+                <li><a href="#firstaid" class="nav-link" data-section="firstaid"><i class="fas fa-first-aid"></i> First Aid</a></li>
+                <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO / HOME SECTION ===== -->
+    <section id="home" class="section hero-section">
+        <div class="hero-bg-effects">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fas fa-shield-alt"></i> Your Health, Our Priority</span>
+                <h1 class="hero-title">
+                    Smart Hospital Finder &amp;
+                    <span class="gradient-text">Emergency Support</span>
+                </h1>
+                <p class="hero-description">
+                    Instantly find nearby hospitals, access emergency services with one click,
+                    and learn life-saving first aid — all in one powerful platform.
+                </p>
+                <div class="hero-actions">
+                    <a href="#finder" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search-location"></i> Find Hospitals
+                    </a>
+                    <a href="#emergency" class="btn btn-danger btn-lg pulse-btn">
+                        <i class="fas fa-phone-alt"></i> Emergency
+                    </a>
+                </div>
+                <!-- Quick Stats -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Hospitals Listed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="24">0</span><span class="stat-suffix">/7</span>
+                        <span class="stat-label">Emergency Support</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="10">0</span><span class="stat-suffix">k+</span>
+                        <span class="stat-label">Lives Saved</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card glass-card">
+                    <div class="card-pulse"></div>
+                    <i class="fas fa-heartbeat hero-card-icon"></i>
+                    <div class="ecg-line">
+                        <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+                            <polyline class="ecg-path" points="0,50 100,50 120,50 140,20 160,80 180,50 200,50 300,50 320,50 340,20 360,80 380,50 400,50 500,50 520,50 540,20 560,80 580,50 600,50" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ===== HOSPITAL FINDER SECTION ===== -->
+    <section id="finder" class="section finder-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-map-marker-alt"></i> Hospital Finder</span>
+                <h2 class="section-title">Find Hospitals <span class="gradient-text">Near You</span></h2>
+                <p class="section-subtitle">Use your location to discover nearby hospitals with real-time distance and contact information.</p>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="finder-controls glass-card">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="hospital-search" placeholder="Search hospitals by name or area..." autocomplete="off">
+                    <button class="search-clear" id="search-clear" title="Clear search"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all" id="filter-all">
+                        <i class="fas fa-th"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="government" id="filter-government">
+                        <i class="fas fa-landmark"></i> Government
+                    </button>
+                    <button class="filter-btn" data-filter="private" id="filter-private">
+                        <i class="fas fa-building"></i> Private
+                    </button>
+                </div>
+                <button class="btn btn-primary locate-btn" id="locate-me">
+                    <i class="fas fa-crosshairs"></i> Detect My Location
+                </button>
+            </div>
+
+            <!-- Map and List Layout -->
+            <div class="finder-layout">
+                <!-- Map Container -->
+                <div class="map-container glass-card">
+                    <div id="map" class="map-view"></div>
+                    <div class="map-overlay" id="map-overlay">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Click "Detect My Location" to load the map</p>
+                    </div>
+                </div>
+                <!-- Hospital List -->
+                <div class="hospital-list" id="hospital-list">
+                    <div class="list-header">
+                        <h3><i class="fas fa-hospital-alt"></i> Nearby Hospitals</h3>
+                        <span class="hospital-count" id="hospital-count">0 found</span>
+                    </div>
+                    <div class="list-items" id="hospital-list-items">
+                        <div class="list-placeholder">
+                            <i class="fas fa-search-location"></i>
+                            <p>Enable location to see nearby hospitals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EMERGENCY SECTION ===== -->
+    <section id="emergency" class="section emergency-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag danger-tag"><i class="fas fa-exclamation-triangle"></i> Emergency Services</span>
+                <h2 class="section-title">One-Click <span class="gradient-text-danger">Emergency</span> Help</h2>
+                <p class="section-subtitle">In case of emergency, use these quick-access buttons to call for immediate help.</p>
+            </div>
+
+            <!-- Emergency Mode Button -->
+            <div class="emergency-mode-wrapper">
+                <button class="emergency-mode-btn" id="emergency-mode-btn">
+                    <div class="emergency-mode-pulse"></div>
+                    <i class="fas fa-bolt"></i>
+                    <span>ACTIVATE EMERGENCY MODE</span>
+                </button>
+                <p class="emergency-mode-desc">Highlights nearest hospital and shows all emergency contacts</p>
+            </div>
+
+            <!-- Emergency Buttons Grid -->
+            <div class="emergency-grid">
+                <!-- Ambulance -->
+                <div class="emergency-card ambulance-card" id="btn-ambulance">
+                    <div class="emergency-card-bg"></div>
+                    <div class="emergency-card-content">
+                        <div class="emergency-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h3>Ambulance</h3>
+                        <p class="emergency-number">108</p>
+                        <p class="emergency-desc">Medical emergency? Call an ambulance right away.</p>
+                        <a href="tel:108" class="btn btn-emergency" id="call-ambulance">
+                            <i class="fas fa-phone-alt"></i> Call 108
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Police -->
+                <div class="emergency-card police-card" id="btn-police">
+                    <div class="emergency-card-bg"></div>
+                    <div class="emergency-card-content">
+                        <div class="emergency-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Police</h3>
+                        <p class="emergency-number">100</p>
+                        <p class="emergency-desc">Report a crime or need police assistance immediately.</p>
+                        <a href="tel:100" class="btn btn-emergency" id="call-police">
+                            <i class="fas fa-phone-alt"></i> Call 100
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Fire -->
+                <div class="emergency-card fire-card" id="btn-fire">
+                    <div class="emergency-card-bg"></div>
+                    <div class="emergency-card-content">
+                        <div class="emergency-icon">
+                            <i class="fas fa-fire-extinguisher"></i>
+                        </div>
+                        <h3>Fire Brigade</h3>
+                        <p class="emergency-number">101</p>
+                        <p class="emergency-desc">Fire outbreak? Call the fire brigade immediately.</p>
+                        <a href="tel:101" class="btn btn-emergency" id="call-fire">
+                            <i class="fas fa-phone-alt"></i> Call 101
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Info Panel (shown in emergency mode) -->
+            <div class="emergency-info-panel glass-card" id="emergency-info-panel">
+                <div class="emergency-info-header">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>Emergency Mode Active</h3>
+                    <button class="close-emergency" id="close-emergency"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="emergency-info-content">
+                    <div class="nearest-hospital-info" id="nearest-hospital-info">
+                        <h4><i class="fas fa-hospital"></i> Nearest Hospital</h4>
+                        <p id="nearest-hospital-name">Detecting location...</p>
+                        <p id="nearest-hospital-distance"></p>
+                        <p id="nearest-hospital-phone"></p>
+                    </div>
+                    <div class="all-emergency-contacts">
+                        <h4><i class="fas fa-phone-volume"></i> All Emergency Numbers</h4>
+                        <div class="contacts-grid">
+                            <div class="contact-item"><span>Ambulance</span><a href="tel:108">108</a></div>
+                            <div class="contact-item"><span>Police</span><a href="tel:100">100</a></div>
+                            <div class="contact-item"><span>Fire</span><a href="tel:101">101</a></div>
+                            <div class="contact-item"><span>Women Helpline</span><a href="tel:1091">1091</a></div>
+                            <div class="contact-item"><span>Child Helpline</span><a href="tel:1098">1098</a></div>
+                            <div class="contact-item"><span>Disaster</span><a href="tel:1078">1078</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FIRST AID GUIDE SECTION ===== -->
+    <section id="firstaid" class="section firstaid-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-first-aid"></i> First Aid Guide</span>
+                <h2 class="section-title">Life-Saving <span class="gradient-text">First Aid</span> Tips</h2>
+                <p class="section-subtitle">Quick, easy-to-follow first aid instructions for common emergencies. Knowledge that can save lives.</p>
+            </div>
+
+            <!-- First Aid Cards -->
+            <div class="firstaid-grid">
+
+                <!-- Burns -->
+                <div class="firstaid-card" id="card-burns">
+                    <div class="firstaid-card-icon burns-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Burns</h3>
+                    <div class="firstaid-steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <p><strong>Cool the burn</strong> — Hold the burnt area under cool (not ice-cold) running water for at least 10 minutes.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <p><strong>Remove clothing</strong> — Gently remove any clothing or jewellery near the burn, unless stuck to the skin.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <p><strong>Cover the burn</strong> — Use a clean, non-fluffy cloth or cling film to protect the area.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">4</span>
+                            <p><strong>Don't apply</strong> ice, butter, toothpaste, or any cream. Seek medical help for serious burns.</p>
+                        </div>
+                    </div>
+                    <div class="firstaid-footer">
+                        <span class="severity medium"><i class="fas fa-exclamation-triangle"></i> Seek help if burn is larger than palm</span>
+                    </div>
+                </div>
+
+                <!-- Cuts & Bleeding -->
+                <div class="firstaid-card" id="card-cuts">
+                    <div class="firstaid-card-icon cuts-icon">
+                        <i class="fas fa-band-aid"></i>
+                    </div>
+                    <h3>Cuts & Bleeding</h3>
+                    <div class="firstaid-steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <p><strong>Apply pressure</strong> — Press a clean cloth firmly on the wound to stop bleeding.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <p><strong>Elevate the area</strong> — If possible, raise the injured part above heart level.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <p><strong>Clean the wound</strong> — Rinse gently with clean water once bleeding slows. Avoid hydrogen peroxide.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">4</span>
+                            <p><strong>Bandage it</strong> — Apply an adhesive bandage or sterile dressing. Change daily.</p>
+                        </div>
+                    </div>
+                    <div class="firstaid-footer">
+                        <span class="severity low"><i class="fas fa-info-circle"></i> See a doctor if bleeding doesn't stop</span>
+                    </div>
+                </div>
+
+                <!-- Fractures -->
+                <div class="firstaid-card" id="card-fractures">
+                    <div class="firstaid-card-icon fractures-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Fractures</h3>
+                    <div class="firstaid-steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <p><strong>Don't move</strong> the injured area. Keep it still and supported.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <p><strong>Immobilize</strong> — Use a splint or padding (pillow, rolled towel) to support the area.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <p><strong>Apply ice</strong> — Place a cloth-wrapped ice pack to reduce swelling. 20 minutes on, 20 off.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">4</span>
+                            <p><strong>Call for help</strong> — Fractures always need professional medical treatment. Call 108 immediately.</p>
+                        </div>
+                    </div>
+                    <div class="firstaid-footer">
+                        <span class="severity high"><i class="fas fa-exclamation-circle"></i> Always seek medical attention</span>
+                    </div>
+                </div>
+
+                <!-- Heart Attack -->
+                <div class="firstaid-card" id="card-heartattack">
+                    <div class="firstaid-card-icon heartattack-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Heart Attack Awareness</h3>
+                    <div class="firstaid-steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <p><strong>Call 108 immediately</strong> — Time is critical. Don't wait to see if symptoms pass.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <p><strong>Chew aspirin</strong> — If not allergic, have the person slowly chew one aspirin (300mg).</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <p><strong>Keep calm & seated</strong> — Help them sit in a comfortable position. Loosen tight clothing.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">4</span>
+                            <p><strong>Be ready for CPR</strong> — If the person becomes unresponsive, begin CPR: 30 chest compressions, 2 breaths.</p>
+                        </div>
+                    </div>
+                    <div class="firstaid-footer">
+                        <span class="severity critical"><i class="fas fa-skull-crossbones"></i> Life-threatening — Act fast!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-info-circle"></i> About Us</span>
+                <h2 class="section-title">About <span class="gradient-text">Smart Hospital</span></h2>
+                <p class="section-subtitle">Empowering communities with instant access to healthcare information and emergency support.</p>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-content">
+                    <div class="about-card glass-card">
+                        <div class="about-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To bridge the gap between patients and healthcare facilities by providing a fast, reliable, and accessible platform for finding hospitals and accessing emergency services — anytime, anywhere.</p>
+                    </div>
+                    <div class="about-card glass-card">
+                        <div class="about-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>A world where no one faces a medical emergency without immediate access to help. We envision a future where technology saves lives every single day.</p>
+                    </div>
+                    <div class="about-card glass-card">
+                        <div class="about-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Why We Built This</h3>
+                        <p>In emergencies, every second counts. We built Smart Hospital Finder to eliminate the confusion and panic — giving people a clear path to help when they need it most.</p>
+                    </div>
+                </div>
+
+                <div class="about-features">
+                    <h3 class="features-title">Key Features</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-location-arrow"></i></div>
+                            <div>
+                                <h4>GPS-Based Hospital Finder</h4>
+                                <p>Automatically detects your location and shows the nearest hospitals on an interactive map.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-phone-volume"></i></div>
+                            <div>
+                                <h4>One-Click Emergency Calls</h4>
+                                <p>Instantly call ambulance, police, or fire services with a single tap.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-book-medical"></i></div>
+                            <div>
+                                <h4>First Aid Guides</h4>
+                                <p>Easy-to-follow instructions for handling common emergencies until help arrives.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-filter"></i></div>
+                            <div>
+                                <h4>Smart Search & Filters</h4>
+                                <p>Search by name and filter by Government or Private hospitals for faster results.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <div>
+                                <h4>Fully Responsive</h4>
+                                <p>Works beautifully on mobile phones, tablets, and desktops.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <div class="logo-icon"><i class="fas fa-hospital"></i></div>
+                        <span class="logo-text">Smart<span class="accent">Hospital</span></span>
+                    </div>
+                    <p>Your trusted partner in healthcare navigation and emergency support. Find hospitals, save lives.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#finder">Hospital Finder</a></li>
+                        <li><a href="#emergency">Emergency</a></li>
+                        <li><a href="#firstaid">First Aid Guide</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Emergency Numbers</h4>
+                    <ul>
+                        <li><a href="tel:108"><i class="fas fa-ambulance"></i> Ambulance — 108</a></li>
+                        <li><a href="tel:100"><i class="fas fa-shield-alt"></i> Police — 100</a></li>
+                        <li><a href="tel:101"><i class="fas fa-fire-extinguisher"></i> Fire — 101</a></li>
+                        <li><a href="tel:1091"><i class="fas fa-female"></i> Women Helpline — 1091</a></li>
+                        <li><a href="tel:1098"><i class="fas fa-child"></i> Child Helpline — 1098</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> purvinigam662@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9277477710</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kanpur, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Hospital Finder. All rights reserved. Built with <i class="fas fa-heart" style="color: #ef4444;"></i> for saving lives.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
